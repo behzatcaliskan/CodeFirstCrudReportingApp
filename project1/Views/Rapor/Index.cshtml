@@ -1,0 +1,152 @@
+﻿@{
+    Layout = "_AdminLayout";
+}
+
+<h2>Raporlama Sayfası</h2>
+
+<p>
+    Bu sayfada web tasarım ve yazılım hizmetleri sistemine ait özet raporlar görüntülenir.
+</p>
+
+<div class="row mt-4">
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5>Toplam Hizmet</h5>
+                <h2>@ViewBag.ToplamHizmet</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 mb-4">
+        <a href="/Rapor/ExportToExcel" class="btn btn-success">
+            Excel Raporu İndir
+        </a>
+
+        <a href="/Rapor/ExportToPdf" class="btn btn-danger">
+            PDF Raporu İndir
+        </a>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>Toplam Proje</h5>
+                <h2>@ViewBag.ToplamProje</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <h5>Toplam Müşteri</h5>
+                <h2>@ViewBag.ToplamMusteri</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <h5>Toplam Talep</h5>
+                <h2>@ViewBag.ToplamTalep</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mt-3">
+
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>Toplam Proje Bütçesi</h5>
+                <h3>@ViewBag.ToplamButce ₺</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>Tamamlanan Proje</h5>
+                <h3>@ViewBag.TamamlananProje</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5>Bekleyen Talep</h5>
+                <h3>@ViewBag.BekleyenTalep</h3>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row mt-4">
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                Hizmete Göre Proje Sayısı
+            </div>
+
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Hizmet Adı</th>
+                            <th>Proje Sayısı</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in ViewBag.HizmeteGoreProjeler)
+                        {
+                            <tr>
+                                <td>@item.HizmetAdi</td>
+                                <td>@item.ProjeSayisi</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                Müşteriye Göre Talep Sayısı
+            </div>
+
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Müşteri</th>
+                            <th>Talep Sayısı</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var item in ViewBag.MusteriyeGoreTalepler)
+                        {
+                            <tr>
+                                <td>@item.MusteriAdi</td>
+                                <td>@item.TalepSayisi</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>

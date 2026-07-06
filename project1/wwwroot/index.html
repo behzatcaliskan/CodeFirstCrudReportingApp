@@ -1,0 +1,424 @@
+```cshtml
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Behzat Çalışkan kişisel web sitesi" />
+    <meta name="author" content="Behzat Çalışkan" />
+
+    <title>Behzat Çalışkan</title>
+
+    <link rel="icon" type="image/x-icon" href="@Url.Content(" ~ /assets/favicon.ico")" />
+
+    <!-- Font Awesome icons -->
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+    <!-- Google fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet" />
+
+    <!-- Template CSS -->
+    <link href="@Url.Content(" ~ /css/styles.css")" rel="stylesheet" />
+
+    <style>
+        .masthead {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)), url('@Url.Content("~/assets/img/bg-masthead.jpg")');
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .btn-primary {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+        }
+
+            .btn-primary:hover {
+                background-color: #084298;
+                border-color: #084298;
+            }
+
+        .btn-management {
+            background-color: #198754;
+            color: white !important;
+            border-radius: 6px;
+            padding: 8px 18px !important;
+            margin-left: 10px;
+        }
+
+            .btn-management:hover {
+                background-color: #146c43;
+                color: white !important;
+            }
+
+        .section-title {
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .project-card-text {
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .about-section {
+            padding-top: 8rem;
+            padding-bottom: 8rem;
+        }
+
+        .content-box {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+        <div class="container px-4 px-lg-5">
+
+            <a class="navbar-brand" href="@Url.Action(" Index", "Home" )">
+                Behzat Çalışkan
+            </a>
+
+            <button class="navbar-toggler navbar-toggler-right"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarResponsive"
+                    aria-controls="navbarResponsive"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+                Menü
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarResponsive">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action(" Index", "Home" )">
+                            Ana Sayfa
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action(" About", "Home" )">
+                            Hakkımda
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">
+                            Projeler
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="@Url.Action(" Contact", "Home" )">
+                            İletişim
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link btn-management" href="@Url.Action(" Index", "Admin" )">
+                            Yönetim
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Masthead -->
+    <header class="masthead">
+        <div class="container px-4 px-lg-5 d-flex h-100 align-items-center justify-content-center">
+            <div class="d-flex justify-content-center">
+                <div class="text-center">
+
+                    <h1 class="mx-auto my-0 text-uppercase">
+                        Behzat Çalışkan
+                    </h1>
+
+                    <h2 class="text-white-50 mx-auto mt-2 mb-5">
+                        ASP.NET Core MVC ile hazırlanmış kişisel web sitesi
+                    </h2>
+
+                    <a class="btn btn-primary" href="#about">
+                        Siteyi İncele
+                    </a>
+
+                    <a class="btn btn-success ms-2" href="@Url.Action(" Index", "Admin" )">
+                        Yönetim Paneli
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hakkımda -->
+    <section class="about-section text-center" id="about">
+        <div class="container px-4 px-lg-5">
+
+            <div class="row gx-4 gx-lg-5 justify-content-center">
+                <div class="col-lg-8">
+
+                    <h2 class="text-white mb-4">
+                        Kişisel Web Siteme Hoş Geldiniz
+                    </h2>
+
+                    <p class="text-white-50">
+                        Bu web sitesi ASP.NET Core MVC yapısı kullanılarak hazırlanmıştır.
+                        Kullanıcı tarafında hazır bir Bootstrap template kullanılmıştır.
+                        Yönetim butonuna tıklanınca admin paneline geçiş yapılacaktır.
+                    </p>
+
+                </div>
+            </div>
+
+            <img class="img-fluid mt-4"
+                 src="@Url.Content(" ~ /assets/img/ipad.png")"
+                 alt="Tanıtım Görseli" />
+
+        </div>
+    </section>
+
+    <!-- Projeler -->
+    <section class="projects-section bg-light" id="projects">
+        <div class="container px-4 px-lg-5">
+
+            <!-- Featured Project Row -->
+            <div class="row gx-0 mb-4 mb-lg-5 align-items-center">
+
+                <div class="col-xl-8 col-lg-7">
+                    <img class="img-fluid mb-3 mb-lg-0"
+                         src="@Url.Content(" ~ /assets/img/bg-masthead.jpg")"
+                         alt="MVC Projesi" />
+                </div>
+
+                <div class="col-xl-4 col-lg-5">
+                    <div class="featured-text text-center text-lg-left">
+
+                        <h4>ASP.NET Core MVC Projesi</h4>
+
+                        <p class="text-black-50 mb-0 project-card-text">
+                            Bu projede kullanıcı tarafı ve yönetim tarafı birbirinden ayrılmıştır.
+                            Kullanıcı tarafı normal web sitesi olarak çalışır.
+                            Yönetim tarafında ise CRUD, arama ve rapor işlemleri yapılacaktır.
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project One Row -->
+            <div class="row gx-0 mb-5 mb-lg-0 justify-content-center">
+
+                <div class="col-lg-6">
+                    <img class="img-fluid"
+                         src="@Url.Content(" ~ /assets/img/demo-image-01.jpg")"
+                         alt="Kullanıcı Sayfası" />
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="bg-black text-center h-100 project">
+                        <div class="d-flex h-100">
+                            <div class="project-text w-100 my-auto text-center text-lg-left">
+
+                                <h4 class="text-white">
+                                    Kullanıcı Tarafı
+                                </h4>
+
+                                <p class="mb-0 text-white-50">
+                                    Bu bölüm ziyaretçilerin gördüğü normal web sitesidir.
+                                    Ana sayfa, hakkımda, projeler ve iletişim alanları burada yer alır.
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Project Two Row -->
+            <div class="row gx-0 justify-content-center">
+
+                <div class="col-lg-6">
+                    <img class="img-fluid"
+                         src="@Url.Content(" ~ /assets/img/demo-image-02.jpg")"
+                         alt="Yönetim Paneli" />
+                </div>
+
+                <div class="col-lg-6 order-lg-first">
+                    <div class="bg-black text-center h-100 project">
+                        <div class="d-flex h-100">
+                            <div class="project-text w-100 my-auto text-center text-lg-right">
+
+                                <h4 class="text-white">
+                                    Yönetim Paneli
+                                </h4>
+
+                                <p class="mb-0 text-white-50">
+                                    Yönetim butonu ile admin paneline geçiş yapılır.
+                                    Bu alanda tabloların listeleme, ekleme, güncelleme, silme,
+                                    arama ve rapor işlemleri yapılacaktır.
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sayfa İçeriği -->
+    <section class="bg-light py-5" id="pageContent">
+        <div class="container px-4 px-lg-5">
+
+            <div class="content-box">
+                @RenderBody()
+            </div>
+
+        </div>
+    </section>
+
+    <!-- İletişim / Bilgi -->
+    <section class="signup-section" id="signup">
+        <div class="container px-4 px-lg-5">
+
+            <div class="row gx-4 gx-lg-5">
+                <div class="col-md-10 col-lg-8 mx-auto text-center">
+
+                    <i class="far fa-paper-plane fa-2x mb-2 text-white"></i>
+
+                    <h2 class="text-white mb-5">
+                        Proje yönetim alanına geçmek için Yönetim butonunu kullanabilirsiniz.
+                    </h2>
+
+                    <a class="btn btn-primary" href="@Url.Action(" Index", "Admin" )">
+                        Yönetim Paneline Git
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact-section bg-black">
+        <div class="container px-4 px-lg-5">
+
+            <div class="row gx-4 gx-lg-5">
+
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <div class="card py-4 h-100">
+                        <div class="card-body text-center">
+
+                            <i class="fas fa-map-marked-alt text-primary mb-2"></i>
+
+                            <h4 class="text-uppercase m-0">
+                                Konum
+                            </h4>
+
+                            <hr class="my-4 mx-auto" />
+
+                            <div class="small text-black-50">
+                                İstanbul / Türkiye
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <div class="card py-4 h-100">
+                        <div class="card-body text-center">
+
+                            <i class="fas fa-envelope text-primary mb-2"></i>
+
+                            <h4 class="text-uppercase m-0">
+                                Email
+                            </h4>
+
+                            <hr class="my-4 mx-auto" />
+
+                            <div class="small text-black-50">
+                                <a href="mailto:behzat@example.com">
+                                    behzat@example.com
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <div class="card py-4 h-100">
+                        <div class="card-body text-center">
+
+                            <i class="fas fa-mobile-alt text-primary mb-2"></i>
+
+                            <h4 class="text-uppercase m-0">
+                                Telefon
+                            </h4>
+
+                            <hr class="my-4 mx-auto" />
+
+                            <div class="small text-black-50">
+                                0555 555 55 55
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="social d-flex justify-content-center">
+
+                <a class="mx-2" href="#!">
+                    <i class="fab fa-twitter"></i>
+                </a>
+
+                <a class="mx-2" href="#!">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+
+                <a class="mx-2" href="#!">
+                    <i class="fab fa-github"></i>
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-black small text-center text-white-50">
+        <div class="container px-4 px-lg-5">
+            Copyright &copy; Behzat Çalışkan 2026
+        </div>
+    </footer>
+
+    <!-- Bootstrap core JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Core theme JS -->
+    <script src="@Url.Content(" ~ /js/scripts.js")"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>
+```

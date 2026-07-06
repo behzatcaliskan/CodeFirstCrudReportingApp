@@ -1,0 +1,54 @@
+﻿@model project1.Models.Proje
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<h2>Proje Güncelle</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Proje Adı</label>
+        <input asp-for="ProjeAdi" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Durum</label>
+        <select asp-for="Durum" class="form-control">
+            <option value="Bekliyor">Bekliyor</option>
+            <option value="Devam Ediyor">Devam Ediyor</option>
+            <option value="Tamamlandı">Tamamlandı</option>
+            <option value="İptal Edildi">İptal Edildi</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Başlangıç Tarihi</label>
+        <input asp-for="BaslangicTarihi" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Bütçe</label>
+        <input asp-for="Butce" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Hizmet</label>
+        <select asp-for="HizmetId" asp-items="ViewBag.Hizmetler" class="form-control"></select>
+    </div>
+
+    <div class="mb-3">
+        <label>Müşteri</label>
+        <select asp-for="MusteriId" asp-items="ViewBag.Musteriler" class="form-control"></select>
+    </div>
+
+    <button type="submit" class="btn btn-warning">Güncelle</button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Listeye Dön
+    </a>
+
+</form>

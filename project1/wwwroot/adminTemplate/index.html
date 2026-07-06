@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Behzat Çalışkan Yönetim Paneli" />
+    <meta name="author" content="Behzat Çalışkan" />
+
+    ```
+    <title>Behzat Çalışkan | Yönetim Paneli</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+
+    <link href="@Url.Content(" ~ /adminTemplate/css/styles.css")" rel="stylesheet" />
+
+  
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+    <style>
+        .sb-topnav {
+            background-color: #111827 !important;
+        }
+
+        .sb-sidenav-dark {
+            background-color: #0f172a;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: #f97316 !important;
+        }
+
+        .admin-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.10);
+            margin-bottom: 25px;
+        }
+
+        .dashboard-card {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+            .dashboard-card .card-body {
+                font-size: 18px;
+                font-weight: 600;
+            }
+
+        .admin-page-title {
+            font-weight: 700;
+            color: #111827;
+        }
+
+        .breadcrumb {
+            background-color: transparent;
+        }
+
+        .sb-sidenav-menu-heading {
+            color: #94a3b8 !important;
+        }
+    </style>
+    ```
+
+</head>
+
+<body class="sb-nav-fixed">
+
+
+    <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
+
+        <a class="navbar-brand ps-3" href="@Url.Action(" Index", "Admin" )">
+            Behzat Yönetim
+        </a>
+
+        <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0"
+                id="sidebarToggle"
+                type="button">
+            <i class="fas fa-bars"></i>
+ 
+        <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
+            <div class="input-group">
+                <input class="form-control"
+                       type="text"
+                       placeholder="Panel içinde ara..."
+                       aria-label="Panel içinde ara..." />
+
+                <button class="btn btn-primary" type="button">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </form>
+
+        <ul class="navbar-nav ms-auto ms-md-0 me-3 me-lg-4">
+            <li class="nav-item dropdown">
+
+                <a class="nav-link dropdown-toggle"
+                   id="navbarDropdown"
+                   href="#"
+                   role="button"
+                   data-bs-toggle="dropdown"
+                   aria-expanded="false">
+                    <i class="fas fa-user fa-fw"></i>
+                </a>
+
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+
+                    <li>
+                        <a class="dropdown-item" href="@Url.Action(" Index", "Admin" )">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item" href="@Url.Action(" Index", "Home" )">
+                            Siteye Dön
+                        </a>
+                    </li>
+
+                    <li>
+                        <hr class="dropdown-divider" />
+                    </li>
+
+                    <li>
+                        <a class="dropdown-item" href="#">
+                            Çıkış
+                        </a>
+                    </li>
+
+                </ul>
+
+            </li>
+        </ul>
+
+    </nav>
+
+    <div id="layoutSidenav">
+
+        <div id="layoutSidenav_nav">
+
+            <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
+
+                <div class="sb-sidenav-menu">
+                    <div class="nav">
+
+                        <div class="sb-sidenav-menu-heading">
+                            Ana Menü
+                        </div>
+
+                        <a class="nav-link" href="@Url.Action(" Index", "Admin" )">
+                            <div class="sb-nav-link-icon">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            Dashboard
+                        </a>
+
+                        <div class="sb-sidenav-menu-heading">
+                            Web Site Yönetimi
+                        </div>
+
+                        <a class="nav-link" href="@Url.Action(" Index", "Hizmet" )">
+                            <div class="sb-nav-link-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            Hizmetler
+                        </a>
+
+                        <a class="nav-link" href="@Url.Action(" Index", "Proje" )">
+                            <div class="sb-nav-link-icon">
+                                <i class="fas fa-folder-open"></i>
+                            </div>
+                            Projeler
+                        </a>
+
+                        <a class="nav-link" href="@Url.Action(" Index", "Musteri" )">
+                            <div class="sb-nav-link-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            Müşteriler
+                        </a>
+
+                        <a class="nav-link" href="@Url.Action(" Index", "Talep" )">
+                            <div class="sb-nav-link-icon">
+                                <i class="fas fa-envelope-open-text"></i>
+                            </div>
+                            Talepler
+                        </a>
+
+                        <div class="sb-sidenav-menu-heading">
+                            Raporlama
+                        </div>
+
+                        <a class="nav-link" href="@Url.Action(" Index", "Rapor" )">
+                            <div class="sb-nav-link-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            Raporlar
+                        </a>
+
+                        <div class="sb-sidenav-menu-heading">
+                            Site
+                        </div>
+
+                        <a class="nav-link" href="@Url.Action(" Index", "Home" )">
+                            <div class="sb-nav-link-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            Siteye Dön
+                        </a>
+
+                    </div>
+                </div>
+
+                <div class="sb-sidenav-footer">
+                    <div class="small">Giriş yapan:</div>
+                    Behzat Çalışkan
+                </div>
+
+            </nav>
+
+        </div>
+
+
+        <div id="layoutSidenav_content">
+
+            <main>
+                <div class="container-fluid px-4">
+
+                    <h1 class="mt-4 admin-page-title">
+                        Yönetim Paneli
+                    </h1>
+
+                    <ol class="breadcrumb mb-4">
+                        <li class="breadcrumb-item active">
+                            Web sitesi hizmetleri, projeler, müşteriler, talepler ve rapor ekranı
+                        </li>
+                    </ol>
+
+                    <div class="row">
+
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card bg-primary text-white mb-4 dashboard-card">
+                                <div class="card-body">
+                                    <i class="fas fa-cogs me-2"></i>
+                                    Hizmetler
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-white stretched-link" href="@Url.Action(" Index", "Hizmet" )">
+                                        Detaya Git
+                                    </a>
+                                    <div class="small text-white">
+                                        <i class="fas fa-angle-right"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card bg-success text-white mb-4 dashboard-card">
+                                <div class="card-body">
+                                    <i class="fas fa-folder-open me-2"></i>
+                                    Projeler
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-white stretched-link" href="@Url.Action(" Index", "Proje" )">
+                                        Detaya Git
+                                    </a>
+                                    <div class="small text-white">
+                                        <i class="fas fa-angle-right"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card bg-warning text-white mb-4 dashboard-card">
+                                <div class="card-body">
+                                    <i class="fas fa-users me-2"></i>
+                                    Müşteriler
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-white stretched-link" href="@Url.Action(" Index", "Musteri" )">
+                                        Detaya Git
+                                    </a>
+                                    <div class="small text-white">
+                                        <i class="fas fa-angle-right"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-md-6">
+                            <div class="card bg-danger text-white mb-4 dashboard-card">
+                                <div class="card-body">
+                                    <i class="fas fa-envelope-open-text me-2"></i>
+                                    Talepler
+                                </div>
+                                <div class="card-footer d-flex align-items-center justify-content-between">
+                                    <a class="small text-white stretched-link" href="@Url.Action(" Index", "Talep" )">
+                                        Detaya Git
+                                    </a>
+                                    <div class="small text-white">
+                                        <i class="fas fa-angle-right"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-xl-12">
+                            <div class="card mb-4">
+                                <div class="card-header">
+                                    <i class="fas fa-chart-bar me-1"></i>
+                                    Raporlama Alanı
+                                </div>
+
+                                <div class="card-body">
+                                    <p class="mb-2">
+                                        Bu bölümde web sitesi hizmetleri, projeler, müşteri talepleri ve tamamlanan işler için raporlar görüntülenecektir.
+                                    </p>
+
+                                    <a class="btn btn-dark" href="@Url.Action(" Index", "Rapor" )">
+                                        Rapor Sayfasına Git
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="admin-card">
+                        @RenderBody()
+                    </div>
+
+                </div>
+            </main>
+
+    
+            <footer class="py-4 bg-light mt-auto">
+                <div class="container-fluid px-4">
+
+                    <div class="d-flex align-items-center justify-content-between small">
+
+                        <div class="text-muted">
+                            Copyright &copy; Behzat Çalışkan Yönetim Paneli 2026
+                        </div>
+
+                        <div>
+                            <a href="@Url.Action(" Index", "Home" )">
+                                Siteye Dön
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+            </footer>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+
+    <script src="@Url.Content(" ~ /adminTemplate/js/scripts.js")"></script>
+
+ 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>
+
+
+    <script src="@Url.Content(" ~ /adminTemplate/assets/demo/chart-area-demo.js")"></script>
+    <script src="@Url.Content(" ~ /adminTemplate/assets/demo/chart-bar-demo.js")"></script>
+
+  
+    <script src="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/umd/simple-datatables.min.js" crossorigin="anonymous"></script>
+
+  
+    <script src="@Url.Content(" ~ /adminTemplate/js/datatables-simple-demo.js")"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+    ```
+
+</body>
+</html>

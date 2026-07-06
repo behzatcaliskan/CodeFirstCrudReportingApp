@@ -1,0 +1,39 @@
+﻿@model project1.Models.Musteri
+
+@{
+    Layout = "_AdminLayout";
+}
+
+<h2>Müşteri Güncelle</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Ad Soyad</label>
+        <input asp-for="AdSoyad" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Firma Adı</label>
+        <input asp-for="FirmaAdi" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Telefon</label>
+        <input asp-for="Telefon" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-warning">Güncelle</button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Listeye Dön
+    </a>
+
+</form>
